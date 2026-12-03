@@ -1134,3 +1134,226 @@ h2 {
         padding-bottom: 70px;
     }
 }
+
+
+/* ==========================================
+   LUMORA STUDIO — PORTFOLIO PAGE
+========================================== */
+
+.portfolio-hero {
+    padding-top: 170px;
+    padding-bottom: 90px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.portfolio-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 9vw, 120px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 35px 0;
+}
+
+.portfolio-title em,
+.portfolio-closing h2 em {
+    color: #c4a77d;
+    font-weight: 400;
+}
+
+.portfolio-intro {
+    max-width: 470px;
+    color: #aaa39a;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.portfolio-hero-meta {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 20px;
+    margin-top: 80px;
+    color: #8c857d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.portfolio-gallery {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.portfolio-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    padding-bottom: 22px;
+    margin-bottom: 45px;
+}
+
+.filter-button {
+    background: none;
+    border: none;
+    color: #89837c;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: color .3s ease;
+    padding: 0 0 8px;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    color: #d3b58b;
+}
+
+.filter-button.active {
+    border-bottom: 1px solid #c4a77d;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 65px 35px;
+}
+
+.portfolio-card {
+    min-width: 0;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.portfolio-card.is-hidden {
+    display: none;
+}
+
+.portfolio-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #24211e;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.portfolio-card:hover .portfolio-image img {
+    transform: scale(1.055);
+}
+
+.portfolio-image-number {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.portfolio-card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.portfolio-card-info div > span {
+    color: #a18f78;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+.portfolio-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 9px 0 0;
+    color: #eee9e1;
+}
+
+.portfolio-card-arrow {
+    font-size: 22px;
+    color: #c4a77d;
+    transition: transform .3s ease;
+}
+
+.portfolio-card:hover .portfolio-card-arrow {
+    transform: translate(4px, -4px);
+}
+
+.portfolio-end-note {
+    text-align: center;
+    color: #8c857d;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 100px;
+}
+
+.portfolio-closing {
+    text-align: center;
+    padding: 130px 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.portfolio-closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 75px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 30px 0 40px;
+}
+
+@media (max-width: 768px) {
+
+    .portfolio-hero {
+        padding-top: 130px;
+        padding-bottom: 60px;
+    }
+
+    .portfolio-title {
+        letter-spacing: -1.5px;
+    }
+
+    .portfolio-hero-meta {
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 50px;
+    }
+
+    .portfolio-filters {
+        gap: 18px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .portfolio-card-info h3 {
+        font-size: 22px;
+    }
+
+    .portfolio-end-note {
+        margin-top: 65px;
+    }
+
+    .portfolio-closing {
+        padding: 90px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-image img,
+    .portfolio-card,
+    .portfolio-card-arrow {
+        transition: none;
+    }
+}
