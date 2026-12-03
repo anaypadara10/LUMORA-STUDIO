@@ -1357,6 +1357,7 @@ h2 {
     }
 }
 
+
 /* ==========================================
    LUMORA STUDIO — SERVICES PAGE
 ========================================== */
@@ -1364,12 +1365,11 @@ h2 {
 .services-hero {
     max-width: 1250px;
     margin: auto;
-    padding-top: 170px;
-    padding-bottom: 85px;
+    padding: 170px 0 85px;
 }
 
 .services-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: clamp(64px, 9vw, 120px);
     font-weight: 400;
     line-height: 1.05;
@@ -1380,13 +1380,13 @@ h2 {
 .services-title em,
 .process-title em,
 .services-cta h2 em {
-    color: #c4a77d;
+    color: var(--gold);
     font-weight: 400;
 }
 
 .services-intro {
     max-width: 500px;
-    color: #aaa39a;
+    color: var(--muted);
     font-size: 16px;
     line-height: 1.9;
 }
@@ -1394,10 +1394,10 @@ h2 {
 .services-hero-meta {
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,.15);
+    border-top: 1px solid var(--border);
     padding-top: 20px;
     margin-top: 80px;
-    color: #8c857d;
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 2px;
 }
@@ -1405,68 +1405,58 @@ h2 {
 .services-list {
     max-width: 1250px;
     margin: auto;
+    padding: 0 20px;
 }
 
-.service-item {
+/* Keep page-specific styles scoped */
+.services-list .service-item {
     display: grid;
-    grid-template-columns: 50px 1fr 1fr;
+    grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr);
     gap: 35px;
     align-items: center;
     padding: 65px 0;
-    border-top: 1px solid rgba(255,255,255,.13);
+    min-height: auto;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    background: transparent;
 }
 
-.service-item:last-child {
-    border-bottom: 1px solid rgba(255,255,255,.13);
+.services-list .service-item:last-child {
+    border-bottom: 1px solid var(--border);
 }
 
 .service-number {
     align-self: start;
-    color: #c4a77d;
+    color: var(--gold);
     font-size: 12px;
-    letter-spacing: 2px;
     padding-top: 8px;
 }
 
-.service-image {
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: #24211e;
-}
-
-.service-image img {
+.services-list .service-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .8s ease;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
 }
 
-.service-item:hover .service-image img {
-    transform: scale(1.045);
-}
-
-.service-content {
+.services-list .service-content {
+    min-width: 0;
     padding: 20px 35px;
 }
 
-.service-content > span {
-    color: #a18f78;
+.services-list .service-content > span {
+    color: var(--gold);
     font-size: 10px;
     letter-spacing: 2px;
 }
 
-.service-content h2 {
-    font-family: 'Playfair Display', serif;
+.services-list .service-content h2 {
     font-size: clamp(32px, 4vw, 50px);
-    font-weight: 400;
-    line-height: 1.2;
     margin: 22px 0;
-    color: #eee9e1;
 }
 
-.service-content p {
-    color: #aaa39a;
+.services-list .service-content p {
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.9;
     max-width: 390px;
@@ -1477,31 +1467,17 @@ h2 {
     display: inline-flex;
     gap: 15px;
     align-items: center;
-    color: #d3b58b;
+    color: var(--gold);
     font-size: 10px;
     letter-spacing: 1.8px;
-    text-decoration: none;
-    transition: gap .3s ease;
 }
 
-.service-link:hover {
-    gap: 23px;
-}
-
-.service-link span {
-    font-size: 17px;
-}
-
-.service-item.reverse {
-    grid-template-columns: 50px 1fr 1fr;
-}
-
-.service-item.reverse .service-image {
+.services-list .service-item.reverse .service-image {
     grid-column: 3;
     grid-row: 1;
 }
 
-.service-item.reverse .service-content {
+.services-list .service-item.reverse .service-content {
     grid-column: 2;
     grid-row: 1;
 }
@@ -1509,12 +1485,11 @@ h2 {
 .services-process {
     max-width: 1250px;
     margin: auto;
-    padding-top: 120px;
-    padding-bottom: 120px;
+    padding: 120px 20px;
 }
 
 .process-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: clamp(42px, 6vw, 75px);
     font-weight: 400;
     line-height: 1.2;
@@ -1528,38 +1503,37 @@ h2 {
 }
 
 .process-card {
-    border-top: 1px solid rgba(255,255,255,.2);
+    border-top: 1px solid var(--border);
     padding-top: 25px;
 }
 
 .process-card > span {
-    color: #c4a77d;
+    color: var(--gold);
     font-size: 10px;
     letter-spacing: 2px;
 }
 
 .process-card h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: 25px;
     font-weight: 400;
     margin: 25px 0 15px;
 }
 
 .process-card p {
-    color: #aaa39a;
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.9;
-    max-width: 300px;
 }
 
 .services-cta {
     text-align: center;
     padding: 130px 20px;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-top: 1px solid var(--border);
 }
 
 .services-cta h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
     font-size: clamp(45px, 7vw, 85px);
     font-weight: 400;
     line-height: 1.2;
@@ -1567,14 +1541,12 @@ h2 {
 }
 
 @media (max-width: 768px) {
-
     .services-hero {
-        padding-top: 130px;
-        padding-bottom: 60px;
+        padding: 130px 6% 60px;
     }
 
-    .services-title {
-        letter-spacing: -1.5px;
+    .services-list {
+        padding: 0 6%;
     }
 
     .services-hero-meta {
@@ -1583,21 +1555,21 @@ h2 {
         margin-top: 50px;
     }
 
-    .service-item,
-    .service-item.reverse {
-        grid-template-columns: 35px 1fr;
+    .services-list .service-item,
+    .services-list .service-item.reverse {
+        grid-template-columns: 35px minmax(0, 1fr);
         gap: 15px;
         padding: 45px 0;
     }
 
-    .service-image,
-    .service-item.reverse .service-image {
+    .services-list .service-image,
+    .services-list .service-item.reverse .service-image {
         grid-column: 2;
         grid-row: 1;
     }
 
-    .service-content,
-    .service-item.reverse .service-content {
+    .services-list .service-content,
+    .services-list .service-item.reverse .service-content {
         grid-column: 2;
         grid-row: 2;
         padding: 15px 0 0;
@@ -1609,8 +1581,7 @@ h2 {
     }
 
     .services-process {
-        padding-top: 80px;
-        padding-bottom: 80px;
+        padding: 80px 6%;
     }
 
     .process-grid {
@@ -1620,13 +1591,6 @@ h2 {
 
     .services-cta {
         padding: 90px 20px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .service-image img,
-    .service-link {
-        transition: none;
     }
 }
 
